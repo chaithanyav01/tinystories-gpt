@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tinystories-gpt
+    runtime: python
+    plan: free                      # change if you need more RAM
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true                # redeploy on every push to the branch
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MODEL_REPO
+        value: chaithanyav09/tinystories-gpt
+      - key: TORCH_THREADS
+        value: "2"
+      - key: HF_TOKEN
+        sync: false                 # enter a read-only token in the Render dashboard

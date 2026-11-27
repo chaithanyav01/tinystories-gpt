@@ -1,0 +1,29 @@
+# secrets (keep the template)
+.env
+.env.*
+!.env.example
+
+# data and model outputs
+data/
+checkpoints/
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+# caches
+hf_cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.cache/
+
+# logs
+*.log
+wandb/
+runs/
+
+# editor files (including Vim swap files)
+*.swp
+*.swo
+.vscode/
